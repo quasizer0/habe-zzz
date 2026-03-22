@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>哈比 HaBE.oxo ｜ 夢境與深海</title>
+  <meta name="description" content="哈比 HaBE.oxo 的專屬入口站" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-1: #160f24;
+      --bg-2: #2d1f45;
+      --bg-3: #4d396e;
+      --pink: #ffb4cc;
+      --pink-strong: #ff8fbc;
+      --text: #fff8fd;
+      --text-soft: rgba(255, 248, 253, .78);
+      --shadow: 0 24px 60px rgba(12, 5, 24, .42);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-1); transition: background 1s ease; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 180, 204, 0.4); border-radius: 10px; transition: background 1s ease; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 180, 204, 0.8); }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Noto Sans TC', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 183, 211, .25), transparent 18%),
+        radial-gradient(circle at 85% 15%, rgba(222, 206, 255, .18), transparent 16%),
+        radial-gradient(circle at 50% 80%, rgba(255, 243, 201, .12), transparent 24%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+      position: relative;
+      isolation: isolate;
+      transition: color 1s ease;
+    }
+
+    /* 平滑切換背景色的遮罩 */
+    .bg-transition-layer {
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      background: radial-gradient(circle at 50% -20%, #163c63 0%, #0a1931 40%, #040814 100%);
+      opacity: 0; transition: opacity 1s ease;
+    }
+    body.deep-sea .bg-transition-layer { opacity: 1; }
+
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.08), transparent 35%), linear-gradient(to bottom, rgba(255,255,255,.04), rgba(255,255,255,0));
+      z-index: -2; transition: opacity 1s ease;
+    }
+    body.deep-sea::before { opacity: 0; }
+
+    /* ========== 原版神級星空層 ========== */
+    .dream-cloud, .moon, .sparkle-layer { position: fixed; inset: 0; pointer-events: none; transition: opacity 1s ease; }
+    body.deep-sea .dream-cloud, body.deep-sea .moon, body.deep-sea .sparkle-layer { opacity: 0; }
+
+    .moon { z-index: -1; display: grid; place-items: start end; padding: 42px 28px; }
+    .moon::before {
+      content: ""; width: clamp(120px, 18vw, 220px); aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffefa 0%, #fff4ca 45%, #ffd9f0 100%);
+      box-shadow: 0 0 40px rgba(255, 245, 193, .25), 0 0 120px rgba(255, 189, 226, .22);
+      opacity: .95; animation: floatMoon 8s ease-in-out infinite;
+    }
+    .moon::after {
+      content: "zzZ"; position: absolute; top: 62px; right: clamp(38px, 8vw, 110px);
+      font-family: 'Baloo 2', cursive; font-weight: 700; font-size: clamp(20px, 2vw, 34px);
+      color: rgba(255,255,255,.68); letter-spacing: .06em; transform: rotate(12deg); animation: driftZ 5s ease-in-out infinite;
+    }
+
+    .dream-cloud { z-index: -1; overflow: hidden; }
+    .cloud {
+      position: absolute; background: rgba(255,255,255,.1); filter: blur(2px);
+      border: 1px solid rgba(255,255,255,.14); border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+      animation: cloudDrift linear infinite;
+    }
+    .cloud::before, .cloud::after { content: ""; position: absolute; background: inherit; border: inherit; border-radius: inherit; inset: auto; }
+    .cloud::before { width: 42%; height: 130%; left: 10%; top: -55%; }
+    .cloud::after { width: 36%; height: 115%; right: 12%; top: -40%; }
+    .cloud.one { width: 180px; height: 56px; top: 16%; left: -220px; animation-duration: 32s; }
+    .cloud.two { width: 250px; height: 68px; top: 32%; left: -280px; animation-duration: 42s; opacity: .8; }
+    .cloud.three { width: 210px; height: 60px; top: 68%; left: -240px; animation-duration: 37s; opacity: .72; }
+
+    .sparkle-layer {
+      z-index: -1;
+      background-image: radial-gradient(circle at 12% 18%, rgba(255,255,255,.95) 0 1.4px, transparent 2px), radial-gradient(circle at 22% 72%, rgba(255,214,240,.85) 0 1px, transparent 1.8px), radial-gradient(circle at 77% 28%, rgba(255,250,225,.9) 0 1.2px, transparent 2px), radial-gradient(circle at 64% 80%, rgba(221,210,255,.85) 0 1.3px, transparent 2px), radial-gradient(circle at 89% 63%, rgba(255,255,255,.8) 0 1px, transparent 1.8px);
+      animation: twinkle 7s linear infinite; opacity: .65;
+    }
+
+    /* ========== 深海特效層 ========== */
+    .deepsea-layers { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: -2; transition: opacity 1s ease; }
+    body.deep-sea .deepsea-layers { opacity: 1; }
+    
+    .sunshafts {
+      position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: repeating-linear-gradient(35deg, transparent 0%, rgba(123, 224, 255, 0.02) 2%, transparent 5%, transparent 10%, rgba(123, 224, 255, 0.04) 12%, transparent 15%);
+      transform-origin: center top; animation: sweepRays 25s ease-in-out infinite alternate;
+    }
+    .temple-ruins {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 75vh;
+      background-image: linear-gradient(90deg, transparent 5%, rgba(6, 14, 26, 0.8) 5%, rgba(6, 14, 26, 0.8) 12%, transparent 12%, transparent 20%, rgba(6, 14, 26, 0.6) 20%, rgba(6, 14, 26, 0.6) 24%, transparent 24%, transparent 75%, rgba(6, 14, 26, 0.7) 75%, rgba(6, 14, 26, 0.7) 82%, transparent 82%, transparent 88%, rgba(6, 14, 26, 0.9) 88%, rgba(6, 14, 26, 0.9) 96%, transparent 96%);
+      mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+    }
+
+    /* ========== 控制按鈕 & 聰明引導 ========== */
+    .ctrl-btn {
+      position: fixed; z-index: 100; top: 24px; width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px); color: #fff; font-size: 1.2rem;
+      display: flex; justify-content: center; align-items: center; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.3s ease;
+    }
+    .ctrl-btn:hover { transform: scale(1.05); background: rgba(255,255,255,0.25); }
+    #music-btn { left: 24px; }
+    #theme-btn { right: 24px; }
+    .ctrl-btn.playing i { animation: spinSlow 3s linear infinite; color: var(--pink); text-shadow: 0 0 10px var(--pink); }
+    
+    body.deep-sea .ctrl-btn { background: rgba(10,25,49,0.6); border-color: rgba(123,224,255,0.3); color: #7be0ff; }
+    body.deep-sea .ctrl-btn.playing i { color: #e6d8a7; text-shadow: 0 0 10px #e6d8a7; }
+
+    /* ✨ UI 引導文字 (Tooltip Hints) */
+    .ctrl-hint {
+      position: fixed; top: 48px; transform: translateY(-50%);
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.7); pointer-events: none; z-index: 99;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.4); transition: opacity 0.5s ease, color 1s ease;
+    }
+    .ctrl-hint.left { left: 86px; animation: pointLeft 2.5s ease-in-out infinite; }
+    .ctrl-hint.right { right: 86px; animation: pointRight 2.5s ease-in-out infinite; }
+    
+    body.deep-sea .ctrl-hint { color: rgba(123, 224, 255, 0.7); }
+
+    /* ========== 原版神級 UI 結構 ========== */
+    .page { width: 100%; max-width: 1180px; margin: 0 auto; padding: 40px 18px 64px; }
+
+    .shell {
+      max-width: 640px; margin: 0 auto; padding: 18px; border-radius: 42px;
+      background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.14); box-shadow: var(--shadow);
+      backdrop-filter: blur(16px) saturate(120%); position: relative; overflow: hidden;
+      transition: all 1s ease;
+    }
+    .shell::before, .shell::after {
+      content: ""; position: absolute; border-radius: 999px; filter: blur(18px); opacity: .5; pointer-events: none; transition: background 1s ease;
+    }
+    .shell::before { width: 180px; height: 180px; top: -60px; right: -40px; background: rgba(255, 202, 230, .26); }
+    .shell::after { width: 160px; height: 160px; bottom: -70px; left: -50px; background: rgba(223, 210, 255, .22); }
+
+    .hero {
+      position: relative; padding: 24px 24px 18px; border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.08)), radial-gradient(circle at top, rgba(255,240,246,.18), transparent 60%);
+      border: 1px solid rgba(255,255,255,.28); overflow: hidden; margin-bottom: 18px; transition: all 1s ease;
+    }
+    .hero-topline {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+      color: var(--text-soft); font-size: .84rem; margin-bottom: 18px; transition: all 1s ease;
+    }
+
+    .profile-wrap { display: flex; gap: 18px; align-items: center; }
+    
+    .avatar-ring {
+      position: relative; flex-shrink: 0; width: 126px; height: 126px; padding: 5px; border-radius: 50%;
+      background: linear-gradient(135deg, #fff4c4, #ffb6d3, #d8ccff); box-shadow: 0 14px 30px rgba(0,0,0,.22); 
+      display: flex; justify-content: center; align-items: center; cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .avatar-ring:hover {
+      transform: translateY(-5px) scale(1.03); box-shadow: 0 20px 45px rgba(255, 182, 211, 0.5);
+    }
+    body.deep-sea .avatar-ring:hover { box-shadow: 0 20px 45px rgba(123, 224, 255, 0.5); }
+    .avatar-ring::after {
+      content: ""; position: absolute; top: 50%; left: 50%; width: calc(100% + 14px); height: calc(100% + 14px); 
+      border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.45); opacity: .65; animation: spinCenter 24s linear infinite; 
+      pointer-events: none; transition: border-color 1s ease;
+    }
+    
+    .avatar { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; border: 4px solid rgba(255,255,255,.78); transition: border-color 1s ease; }
+
+    .copy { flex: 1; min-width: 0; }
+    .name { font-family: 'Baloo 2', cursive; font-size: clamp(2rem, 5vw, 3rem); line-height: .95; letter-spacing: .02em; color: #fff7fd; text-shadow: 0 4px 18px rgba(255, 182, 211, .24); transition: all 1s ease; }
+    
+    /* ✨ 簡化後的文字說明 */
+    .subtitle { margin-top: 10px; font-size: 1.05rem; color: var(--text-soft); line-height: 1.75; transition: color 1s ease; }
+
+    .mood-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 999px;
+      background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.16);
+      color: #fff9ff; font-size: .9rem; font-weight: 700; backdrop-filter: blur(8px); transition: all 1s ease;
+    }
+
+    .links-panel { padding: 10px; border-radius: 30px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); transition: all 1s ease; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 12px; }
+    .section-title { font-size: .98rem; color: var(--text-soft); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: color 1s ease; }
+    .section-note { font-size: .78rem; color: rgba(255,255,255,.58); transition: color 1s ease; }
+
+    .links { display: grid; gap: 14px; }
+    .link-btn {
+      position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px;
+      border-radius: 24px; text-decoration: none; color: var(--text);
+      background: linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.08)), linear-gradient(120deg, rgba(255,244,201,.16), rgba(255,183,211,.08));
+      border: 1px solid rgba(255,255,255,.16); box-shadow: 0 14px 24px rgba(10, 3, 21, .18);
+      backdrop-filter: blur(10px); overflow: hidden; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, background 1s ease, color 1s ease;
+      isolation: isolate;
+    }
+    .link-btn::before {
+      content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.18), transparent 30%, transparent 70%, rgba(255,255,255,.06));
+      opacity: .6; z-index: -1; transition: opacity 1s ease;
+    }
+    .link-btn:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 20px 36px rgba(10, 3, 21, .28); border-color: rgba(255,255,255,.3); }
+
+    .link-btn.primary { background: linear-gradient(180deg, rgba(255, 234, 244, .28), rgba(255, 168, 202, .14)), linear-gradient(120deg, rgba(255, 248, 217, .18), rgba(255, 180, 210, .12)); }
+    .link-btn.primary .link-icon { background: linear-gradient(135deg, #fff6de, #ffd4e7); color: #ff73aa; }
+
+    .link-icon {
+      width: 54px; height: 54px; display: grid; place-items: center; flex-shrink: 0; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(235,225,255,.9)); color: #9b73ff; font-size: 1.35rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 18px rgba(0,0,0,.14); transition: all 1s ease;
+    }
+
+    .link-text-group { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .link-title { font-size: 1.06rem; font-weight: 900; line-height: 1.25; color: #fffdfd; letter-spacing: .02em; transition: color 1s ease; }
+    .link-desc { margin-top: 4px; font-size: .88rem; color: var(--text-soft); line-height: 1.45; transition: color 1s ease; }
+
+    .link-arrow {
+      width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; color: rgba(255,255,255,.86);
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); flex-shrink: 0; transition: all 1s ease;
+    }
+
+    .foot { text-align: center; padding: 20px 8px 6px; color: rgba(255,255,255,.58); font-size: .84rem; line-height: 1.7; transition: color 1s ease; }
+
+    #interaction-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+
+    /* ========== 深海模式色彩覆蓋 ========== */
+    body.deep-sea { --text: #e8f4f8; --text-soft: rgba(232,244,248,0.6); }
+    body.deep-sea::-webkit-scrollbar-track { background: #040814; }
+    body.deep-sea::-webkit-scrollbar-thumb { background: rgba(123, 224, 255, 0.3); }
+    
+    body.deep-sea .shell {
+      background: linear-gradient(180deg, rgba(10,25,49,.55), rgba(4,8,20,.65));
+      border-color: rgba(123,224,255,.15); box-shadow: 0 24px 60px rgba(0,0,0,.6);
+    }
+    body.deep-sea .shell::before { background: rgba(123,224,255,.15); }
+    body.deep-sea .shell::after { background: rgba(230,216,167,.15); }
+    
+    body.deep-sea .hero { background: rgba(10,25,49,.4); border-color: rgba(123,224,255,.2); }
+    body.deep-sea .hero-topline { background: rgba(10,25,49,.6); border-color: rgba(123,224,255,.2); color: #7be0ff; }
+    
+    body.deep-sea .avatar-ring { background: linear-gradient(135deg, #163c63, #7be0ff, #e6d8a7); box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+    body.deep-sea .avatar-ring::after { border-color: rgba(123,224,255,.4); }
+    body.deep-sea .avatar { border-color: rgba(123,224,255,.6); }
+    
+    body.deep-sea .name { color: #e8f4f8; text-shadow: 0 0 15px rgba(123,224,255,.4); }
+    body.deep-sea .pill { background: rgba(10,25,49,.6); border-color: rgba(123,224,255,.3); color: #7be0ff; }
+    
+    body.deep-sea .links-panel { background: rgba(10,25,49,.4); border-color: rgba(123,224,255,.15); }
+    body.deep-sea .link-btn { background: rgba(10,25,49,.5); border-color: rgba(123,224,255,.15); }
+    body.deep-sea .link-btn:hover { background: rgba(16,42,79,.65); border-color: rgba(123,224,255,.4); box-shadow: 0 20px 36px rgba(0,0,0,.4); }
+    body.deep-sea .link-btn.primary { background: linear-gradient(135deg, rgba(10,25,49,.6), rgba(30,26,18,.5)); border-color: rgba(230,216,167,.25); }
+    body.deep-sea .link-btn.primary:hover { border-color: rgba(230,216,167,.6); }
+    
+    body.deep-sea .link-icon { background: linear-gradient(135deg, rgba(16,60,99,.9), rgba(10,25,49,.9)); color: #7be0ff; box-shadow: inset 0 1px 0 rgba(123,224,255,.3), 0 10px 18px rgba(0,0,0,.3); }
+    body.deep-sea .link-btn.primary .link-icon { background: transparent; color: #e6d8a7; box-shadow: none; }
+    
+    body.deep-sea .link-title { color: #e8f4f8; }
+    body.deep-sea .link-arrow { background: rgba(10,25,49,.6); border-color: rgba(123,224,255,.2); color: #7be0ff; }
+
+    /* ========== Keyframes ========== */
+    @keyframes spinCenter { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+    @keyframes floatMoon { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(9px); } }
+    @keyframes driftZ { 0%, 100% { transform: translateY(0) rotate(12deg); opacity: .58; } 50% { transform: translateY(-10px) rotate(9deg); opacity: .92; } }
+    @keyframes cloudDrift { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 360px)); } }
+    @keyframes twinkle { 0%,100% { opacity: .45; } 50% { opacity: .78; } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes sweepRays { 0% { transform: rotate(-5deg); opacity: 0.6; } 100% { transform: rotate(5deg); opacity: 1; } }
+
+    /* 引導文字的漂浮動畫 */
+    @keyframes pointLeft { 0%, 100% { transform: translate(0, -50%); } 50% { transform: translate(-4px, -50%); } }
+    @keyframes pointRight { 0%, 100% { transform: translate(0, -50%); } 50% { transform: translate(4px, -50%); } }
+
+    @media (max-width: 760px) {
+      .page { padding-top: 80px; }
+      .shell { border-radius: 30px; padding: 14px; }
+      .hero { padding: 18px 18px 16px; }
+      .profile-wrap { flex-direction: column; text-align: center; }
+      .mood-row { justify-content: center; }
+      .moon { padding: 24px 16px; }
+      .moon::after { top: 34px; right: 28px; }
+      .link-btn { padding: 15px 15px; gap: 12px; }
+      .link-icon { width: 48px; height: 48px; border-radius: 16px; }
+      .link-arrow { display: none; }
+      .ctrl-btn { top: 16px; width: 42px; height: 42px; }
+      #music-btn { left: 16px; }
+      #theme-btn { right: 16px; }
+      
+      /* 手機版引導文字微調 */
+      .ctrl-hint { top: 37px; font-size: 0.75rem; }
+      .ctrl-hint.left { left: 66px; }
+      .ctrl-hint.right { right: 66px; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="oxo.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="music-btn" class="ctrl-btn" title="播放音樂"><i class="fa-solid fa-music"></i></button>
+  <span id="music-hint" class="ctrl-hint left">◀ 開啟音樂</span>
+
+  <button id="theme-btn" class="ctrl-btn" title="切換深海/星空"><i class="fa-solid fa-droplet"></i></button>
+  <span id="theme-hint" class="ctrl-hint right">切換風格 ▶</span>
+
+  <div class="bg-transition-layer"></div>
+
+  <div class="sparkle-layer" aria-hidden="true"></div>
+  <div class="dream-cloud" aria-hidden="true">
+    <div class="cloud one"></div><div class="cloud two"></div><div class="cloud three"></div>
+  </div>
+  <div class="moon" aria-hidden="true"></div>
+
+  <div class="deepsea-layers" aria-hidden="true">
+    <div class="sunshafts"></div>
+    <div class="temple-ruins"></div>
+  </div>
+
+  <canvas id="interaction-canvas"></canvas>
+
+  <main class="page">
+    <section class="shell">
+      <header class="hero">
+        <div class="hero-topline">
+          <i class="fa-solid fa-moon"></i>
+          <span>HaBE.oxo sleepy portal</span>
+        </div>
+
+        <div class="profile-wrap">
+          <div class="avatar-ring">
+            <img src="oxo.png" alt="哈比 HaBE" class="avatar" />
+          </div>
+
+          <div class="copy">
+            <h1 class="name">HaBE</h1>
+            <p class="subtitle">我只想睡覺 💤</p>
+            
+            <div class="mood-row">
+              <span class="pill"><i class="fa-solid fa-bed"></i> 睡覺系</span>
+              <span class="pill"><i class="fa-solid fa-heart"></i> 陪伴感</span>
+              <span class="pill"><i class="fa-solid fa-wand-magic-sparkles"></i> 軟萌夢境</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="links-panel">
+        <div class="section-head">
+          <div class="section-title">Where to find HaBE</div>
+          <div class="section-note">pick a dreamy door ✦</div>
+        </div>
+
+        <div class="links">
+          <a href="https://ko-fi.com/habeoxoo" target="_blank" rel="noopener noreferrer" class="link-btn primary">
+            <i class="fa-solid fa-cake-candles link-icon"></i>
+            <div class="link-text-group">
+              <span class="link-title">草莓蛋糕</span>
+              <span class="link-desc">專屬供奉區</span>
+            </div>
+            <span class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+
+          <a href="https://www.fanbox.cc/@habeoxo" target="_blank" rel="noopener noreferrer" class="link-btn primary">
+            <i class="fa-solid fa-box-open link-icon"></i>
+            <div class="link-text-group">
+              <span class="link-title">FANBOX</span>
+              <span class="link-desc">更多哈比在這裡</span>
+            </div>
+            <span class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+
+          <a href="https://www.twitch.tv/habe_0x0" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <i class="fa-brands fa-twitch link-icon"></i>
+            <div class="link-text-group">
+              <span class="link-title">Twitch Live</span>
+              <span class="link-desc">實況發送地</span>
+            </div>
+            <span class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+
+          <a href="https://www.youtube.com/@HaBEoxo" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <i class="fa-brands fa-youtube link-icon"></i>
+            <div class="link-text-group">
+              <span class="link-title">YouTube Archive</span>
+              <span class="link-desc">精華與補檔</span>
+            </div>
+            <span class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+
+          <a href="https://discord.gg/rXV6MSVxgU" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <i class="fa-brands fa-discord link-icon"></i>
+            <div class="link-text-group">
+              <span class="link-title">Discord</span>
+              <span class="link-desc">日常發呆小窩</span>
+            </div>
+            <span class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+
+          <a href="https://x.com/HaBEoxo" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <i class="fa-brands fa-x-twitter link-icon"></i>
+            <div class="link-text-group">
+              <span class="link-title">X / Twitter</span>
+              <span class="link-desc">碎碎念與動態</span>
+            </div>
+            <span class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+
+          <a href="https://www.facebook.com/profile.php?id=100095349526714" target="_blank" rel="noopener noreferrer" class="link-btn">
+            <i class="fa-brands fa-facebook link-icon"></i>
+            <div class="link-text-group">
+              <span class="link-title">Facebook</span>
+              <span class="link-desc">公開更新整理</span>
+            </div>
+            <span class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="foot">
+        HaBE.oxo ✦ sleepy but online
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // --- 🎵 音樂與引導消失邏輯 ---
+    const musicBtn = document.getElementById('music-btn');
+    const bgMusic = document.getElementById('bg-music');
+    const musicHint = document.getElementById('music-hint');
+
+    musicBtn.addEventListener('click', () => {
+      // 點擊後隱藏引導文字，讓畫面變乾淨
+      if (musicHint) musicHint.style.opacity = '0'; 
+
+      if (bgMusic.paused) { 
+        bgMusic.play(); 
+        musicBtn.classList.add('playing'); 
+      } else { 
+        bgMusic.pause(); 
+        musicBtn.classList.remove('playing'); 
+      }
+    });
+
+    // --- 🌓 切換主題與引導消失邏輯 ---
+    const themeBtn = document.getElementById('theme-btn');
+    const themeHint = document.getElementById('theme-hint');
+    let isDeepSea = false;
+
+    themeBtn.addEventListener('click', () => {
+      // 點擊後隱藏引導文字
+      if (themeHint) themeHint.style.opacity = '0';
+
+      isDeepSea = !isDeepSea;
+      document.body.classList.toggle('deep-sea');
+      themeBtn.innerHTML = isDeepSea ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-droplet"></i>';
+      
+      const toplineIcon = document.querySelector('.hero-topline i');
+      toplineIcon.className = isDeepSea ? 'fa-solid fa-water' : 'fa-solid fa-moon';
+    });
+
+    // --- ✨ Canvas (星空游標 & 深海氣泡物理排斥互動) ---
+    const canvas = document.getElementById('interaction-canvas');
+    const ctx = canvas.getContext('2d');
+    const stars = [];
+    const bubbles = [];
+    const colors = ['#ffd8eb', '#fff6cf', '#e7dcff', '#ffffff'];
+    
+    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initBubbles();
+    }
+    
+    function initBubbles() {
+      bubbles.length = 0;
+      const count = Math.floor(window.innerWidth / 20);
+      for (let i = 0; i < count; i++) {
+        bubbles.push({
+          x: Math.random() * canvas.width,
+          y: canvas.height + Math.random() * canvas.height,
+          radius: Math.random() * 3 + 1,
+          speedY: Math.random() * 1.2 + 0.3,
+          angle: Math.random() * Math.PI * 2,
+          wobbleSpeed: Math.random() * 0.03 + 0.01,
+          wobbleDist: Math.random() * 1.5,
+          alpha: Math.random() * 0.4 + 0.1
+        });
+      }
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    window.addEventListener('mousemove', (event) => {
+      mouse.x = event.clientX; 
+      mouse.y = event.clientY;
+      
+      if (!isDeepSea) {
+        for (let i = 0; i < 3; i++) {
+          stars.push({
+            x: mouse.x, y: mouse.y,
+            size: Math.random() * 3 + 1.5,
+            vx: Math.random() * 1.2 - 0.6, vy: Math.random() * 1.2 - 1.1,
+            alpha: 0.85, color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+    });
+
+    function drawStar(x, y, r, color, alpha) {
+      ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const outer = (Math.PI / 180) * (i * 72 - 90); const inner = (Math.PI / 180) * (i * 72 + 36 - 90);
+        ctx.lineTo(x + Math.cos(outer) * r, y + Math.sin(outer) * r); ctx.lineTo(x + Math.cos(inner) * r * 0.45, y + Math.sin(inner) * r * 0.45);
+      }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+
+    function drawBubble(b) {
+      ctx.save(); ctx.beginPath(); ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(123, 224, 255, ${b.alpha})`; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = `rgba(255, 255, 255, ${b.alpha * 1.5})`; ctx.beginPath();
+      ctx.arc(b.x - b.radius * 0.3, b.y - b.radius * 0.3, b.radius * 0.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      if (!isDeepSea) {
+        for (let i = stars.length - 1; i >= 0; i--) {
+          const s = stars[i];
+          s.x += s.vx; s.y += s.vy; s.size *= 0.985; s.alpha *= 0.97;
+          drawStar(s.x, s.y, s.size, s.color, s.alpha);
+          if (s.alpha < 0.05 || s.size < 0.5) stars.splice(i, 1);
+        }
+      } else {
+        bubbles.forEach(b => {
+          b.y -= b.speedY; 
+          b.angle += b.wobbleSpeed; 
+          b.x += Math.sin(b.angle) * b.wobbleDist;
+          
+          let dx = b.x - mouse.x; let dy = b.y - mouse.y;
+          let dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) { 
+            let force = (120 - dist) / 120; 
+            b.x += (dx / dist) * force * 3; b.y += (dy / dist) * force * 3; 
+          }
+
+          if (b.y < -10) { b.y = canvas.height + 10; b.x = Math.random() * canvas.width; }
+          drawBubble(b);
+        });
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
